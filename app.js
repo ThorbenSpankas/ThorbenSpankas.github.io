@@ -1,412 +1,223 @@
-
-
 // Rinkeby instance of contract
 const contractAddress = "0x7E9bA7B44902Fc33f9198fD583315587EFC57877"
 
-// Ganache-deployed contract ABI
-const contractABI = [
-	{
-		"anonymous": false,
-		"inputs": [
-			{
-				"indexed": false,
-				"internalType": "address",
-				"name": "",
-				"type": "address"
-			},
-			{
-				"indexed": false,
-				"internalType": "uint256",
-				"name": "",
-				"type": "uint256"
-			}
-		],
-		"name": "Received",
-		"type": "event"
-	},
-	{
-		"inputs": [],
-		"name": "betActive",
-		"outputs": [
-			{
-				"internalType": "bool",
-				"name": "",
-				"type": "bool"
-			}
-		],
-		"stateMutability": "view",
-		"type": "function"
-	},
-	{
-		"inputs": [],
-		"name": "betAmount",
-		"outputs": [
-			{
-				"internalType": "uint256",
-				"name": "",
-				"type": "uint256"
-			}
-		],
-		"stateMutability": "view",
-		"type": "function"
-	},
-	{
-		"inputs": [],
-		"name": "betAmountCounter",
-		"outputs": [
-			{
-				"internalType": "uint256",
-				"name": "",
-				"type": "uint256"
-			}
-		],
-		"stateMutability": "view",
-		"type": "function"
-	},
-	{
-		"inputs": [],
-		"name": "bet_put",
-		"outputs": [
-			{
-				"internalType": "address",
-				"name": "",
-				"type": "address"
-			}
-		],
-		"stateMutability": "view",
-		"type": "function"
-	},
-	{
-		"inputs": [],
-		"name": "bet_take",
-		"outputs": [
-			{
-				"internalType": "address",
-				"name": "",
-				"type": "address"
-			}
-		],
-		"stateMutability": "view",
-		"type": "function"
-	},
-	{
-		"inputs": [],
-		"name": "bet_winner",
-		"outputs": [
-			{
-				"internalType": "address",
-				"name": "",
-				"type": "address"
-			}
-		],
-		"stateMutability": "view",
-		"type": "function"
-	},
-	{
-		"inputs": [],
-		"name": "checkPrice",
-		"outputs": [
-			{
-				"internalType": "int256",
-				"name": "",
-				"type": "int256"
-			}
-		],
-		"stateMutability": "view",
-		"type": "function"
-	},
-	{
-		"inputs": [],
-		"name": "getBetAmount",
-		"outputs": [
-			{
-				"internalType": "uint256",
-				"name": "",
-				"type": "uint256"
-			}
-		],
-		"stateMutability": "nonpayable",
-		"type": "function"
-	},
-	{
-		"inputs": [],
-		"name": "getCounterBetAmount",
-		"outputs": [
-			{
-				"internalType": "uint256",
-				"name": "",
-				"type": "uint256"
-			}
-		],
-		"stateMutability": "nonpayable",
-		"type": "function"
-	},
-	{
-		"inputs": [],
-		"name": "getCurrentPrice",
-		"outputs": [
-			{
-				"internalType": "int256",
-				"name": "",
-				"type": "int256"
-			}
-		],
-		"stateMutability": "nonpayable",
-		"type": "function"
-	},
-	{
-		"inputs": [],
-		"name": "getLatestPrice",
-		"outputs": [
-			{
-				"internalType": "int256",
-				"name": "",
-				"type": "int256"
-			}
-		],
-		"stateMutability": "view",
-		"type": "function"
-	},
-	{
-		"inputs": [],
-		"name": "getPriceGuess",
-		"outputs": [
-			{
-				"internalType": "int256",
-				"name": "",
-				"type": "int256"
-			}
-		],
-		"stateMutability": "nonpayable",
-		"type": "function"
-	},
-	{
-		"inputs": [],
-		"name": "not_bet_winner",
-		"outputs": [
-			{
-				"internalType": "address",
-				"name": "",
-				"type": "address"
-			}
-		],
-		"stateMutability": "view",
-		"type": "function"
-	},
-	{
-		"inputs": [
-			{
-				"internalType": "uint256",
-				"name": "_betAmount",
-				"type": "uint256"
-			},
-			{
-				"internalType": "uint256",
-				"name": "_betAmountCounter",
-				"type": "uint256"
-			},
-			{
-				"internalType": "int256",
-				"name": "_priceGuess",
-				"type": "int256"
-			}
-		],
-		"name": "placeBet",
-		"outputs": [
-			{
-				"internalType": "int256",
-				"name": "",
-				"type": "int256"
-			}
-		],
-		"stateMutability": "payable",
-		"type": "function"
-	},
-	{
-		"inputs": [],
-		"name": "priceGuess",
-		"outputs": [
-			{
-				"internalType": "int256",
-				"name": "",
-				"type": "int256"
-			}
-		],
-		"stateMutability": "view",
-		"type": "function"
-	},
-	{
-		"inputs": [],
-		"name": "pricePool",
-		"outputs": [
-			{
-				"internalType": "uint256",
-				"name": "",
-				"type": "uint256"
-			}
-		],
-		"stateMutability": "view",
-		"type": "function"
-	},
-	{
-		"inputs": [],
-		"name": "price_now",
-		"outputs": [
-			{
-				"internalType": "int256",
-				"name": "",
-				"type": "int256"
-			}
-		],
-		"stateMutability": "view",
-		"type": "function"
-	},
-	{
-		"inputs": [],
-		"name": "resolveBet",
-		"outputs": [
-			{
-				"internalType": "address",
-				"name": "",
-				"type": "address"
-			}
-		],
-		"stateMutability": "payable",
-		"type": "function"
-	},
-	{
-		"inputs": [],
-		"name": "takeBet",
-		"outputs": [],
-		"stateMutability": "payable",
-		"type": "function"
-	},
-	{
-		"stateMutability": "payable",
-		"type": "receive"
-	}
-]
-// Validate app is loading
+// Function selectors for the methods this page actually calls.
+const SELECTORS = {
+    placeBet: "0xa4e50934", // placeBet(uint256,uint256,int256)
+    takeBet: "0x03b5d494",
+    betAmountCounter: "0x4ece451e",
+    getCurrentPrice: "0xeb91d37e",
+    getPriceGuess: "0xc7e12aa8",
+    getBetAmount: "0xfde41e29",
+    getCounterBetAmount: "0xf6e7badb",
+    resolveBet: "0x8fced626",
+}
+
 console.log("Page loaded as expected.")
 
-// Set core app variables and constants
-var web3 = new Web3(window.ethereum)
-const smartContractInstance = new web3.eth.Contract(contractABI, contractAddress) // added
-smartContractInstance.setProvider(window.ethereum) // added
+function getProvider() {
+    if (typeof window.ethereum === "undefined") {
+        throw new Error("No wallet available")
+    }
+    return window.ethereum
+}
 
-// 1. Detect whether MetaMask is or is not installed
-window.addEventListener('load', function() {
-    if (typeof window.ethereum !== 'undefined') {
-        let mmDetected = document.getElementById('mm-detected')
+function pad32(hex) {
+    return hex.replace(/^0x/i, "").padStart(64, "0")
+}
+
+function encodeUint256(value) {
+    const n = BigInt(value)
+    if (n < 0n) {
+        throw new Error("uint256 cannot be negative")
+    }
+    return pad32(n.toString(16))
+}
+
+function encodeInt256(value) {
+    let n = BigInt(value)
+    if (n < 0n) {
+        n = (1n << 256n) + n
+    }
+    return pad32(n.toString(16))
+}
+
+function decodeUint256(data) {
+    const hex = String(data || "0x").replace(/^0x/i, "") || "0"
+    return BigInt("0x" + hex.slice(0, 64))
+}
+
+function decodeInt256(data) {
+    let n = decodeUint256(data)
+    if (n >= (1n << 255n)) {
+        n -= (1n << 256n)
+    }
+    return n
+}
+
+function toHexQuantity(value) {
+    return "0x" + BigInt(value || 0).toString(16)
+}
+
+function encodeCall(selector, encodedArgs) {
+    return selector + (encodedArgs || "")
+}
+
+async function getAccount() {
+    const provider = getProvider()
+    if (provider.selectedAddress) {
+        return provider.selectedAddress
+    }
+    const accounts = await provider.request({ method: "eth_accounts" })
+    if (!accounts || !accounts[0]) {
+        throw new Error("Connect MetaMask first")
+    }
+    return accounts[0]
+}
+
+async function ethCall(data) {
+    return getProvider().request({
+        method: "eth_call",
+        params: [{ to: contractAddress, data: data }, "latest"],
+    })
+}
+
+async function ethSend(data, value) {
+    const from = await getAccount()
+    return getProvider().request({
+        method: "eth_sendTransaction",
+        params: [{
+            from: from,
+            to: contractAddress,
+            data: data,
+            value: toHexQuantity(value),
+        }],
+    })
+}
+
+function showError(elementId, error) {
+    const message = error && error.message ? error.message : String(error)
+    console.error(message)
+    const el = document.getElementById(elementId)
+    if (el) {
+        el.innerHTML = message
+    }
+}
+
+window.addEventListener("load", function () {
+    if (typeof window.ethereum !== "undefined") {
+        const mmDetected = document.getElementById("mm-detected")
         mmDetected.innerHTML = "MetaMask has been detected!"
+    } else {
+        console.log("No wallet available!")
+        window.alert("You need to install MetaMask or another wallet")
     }
 
-    else {
-        console.log('No wallet available!')
-        this.alert("You need to install MetaMask or another wallet")
-    }
-
-    // 2. Allow the user to get access to MetaMask / Connect to MetaMask
-    const mmEnable = document.getElementById('mm-connect');
-
+    const mmEnable = document.getElementById("mm-connect")
     mmEnable.onclick = async () => {
-        await ethereum.request({ method: 'eth_requestAccounts'})
-
-        const mmCurrentAccount = document.getElementById('mm-current-account');
-        mmCurrentAccount.innerHTML = "Here's your current account: " + ethereum.selectedAddress
-		
-		
+        try {
+            const accounts = await ethereum.request({ method: "eth_requestAccounts" })
+            const account = (accounts && accounts[0]) || ethereum.selectedAddress
+            const mmCurrentAccount = document.getElementById("mm-current-account")
+            mmCurrentAccount.innerHTML = "Here's your current account: " + account
+        } catch (error) {
+            showError("mm-current-account", error)
+        }
     }
-
 })
 
-const ssSubmit = document.getElementById('ss-input-button');
-
+const ssSubmit = document.getElementById("ss-input-button")
 ssSubmit.onclick = async () => {
-    const BetAmountValue = document.getElementById('BetAmount-input-box').value;
+    const BetAmountValue = document.getElementById("BetAmount-input-box").value
     console.log(BetAmountValue)
-	const CounterBetAmountValue = document.getElementById('CounterBetAmount-input-box').value;
+    const CounterBetAmountValue = document.getElementById("CounterBetAmount-input-box").value
     console.log(CounterBetAmountValue)
-	const PriceGuessValue = document.getElementById('PriceGuess-input-box').value;
+    const PriceGuessValue = document.getElementById("PriceGuess-input-box").value
     console.log(PriceGuessValue)
 
-    const smartContractInstance = new web3.eth.Contract(contractABI, contractAddress)
+    try {
+        const data = encodeCall(
+            SELECTORS.placeBet,
+            encodeUint256(BetAmountValue) + encodeUint256(CounterBetAmountValue) + encodeInt256(PriceGuessValue)
+        )
+        const txHash = await ethSend(data, BetAmountValue)
+        console.log(txHash)
 
-    smartContractInstance.setProvider(window.ethereum)
+        const txHashEl = document.getElementById("tx-hash")
+        txHashEl.innerHTML = txHash
 
-    let priceGuess = await smartContractInstance.methods.placeBet(BetAmountValue,CounterBetAmountValue,PriceGuessValue)
-			.send({from: ethereum.selectedAddress, value: BetAmountValue})
-	
-	
-	const ssDisplayValue = document.getElementById("ss-display-value")
-	ssDisplayValue.innerHTML = "we have an active Bet waiting"
-
-    // await smartContract.mint(accounts[0], uri);
+        const ssDisplayValue = document.getElementById("ss-display-value")
+        ssDisplayValue.innerHTML = "we have an active Bet waiting"
+    } catch (error) {
+        showError("ss-display-value", error)
+    }
 }
 
-const ssGetValue = document.getElementById('ss-get-value')
-
+const ssGetValue = document.getElementById("ss-get-value")
 ssGetValue.onclick = async () => {
     console.log("Button has been clicked")
-	let counterBetAmount = await smartContractInstance.methods.betAmountCounter().call()
-    console.log(counterBetAmount)
-    let takingBet = await smartContractInstance.methods.takeBet().send({from: ethereum.selectedAddress, value: counterBetAmount})
-    // console.log(takingBet)
+    try {
+        const counterBetAmount = decodeUint256(await ethCall(SELECTORS.betAmountCounter))
+        console.log(counterBetAmount.toString())
+        await ethSend(SELECTORS.takeBet, counterBetAmount)
 
-    const ssDisplayValue = document.getElementById("ss-display-value")
-	ssDisplayValue.innerHTML = "Bet has been taken"
-
-	
-
+        const ssDisplayValue = document.getElementById("ss-display-value")
+        ssDisplayValue.innerHTML = "Bet has been taken"
+    } catch (error) {
+        showError("ss-display-value", error)
+    }
 }
 
-const ss2GetValue = document.getElementById('ss2-get-value')
-
+const ss2GetValue = document.getElementById("ss2-get-value")
 ss2GetValue.onclick = async () => {
     console.log("Button has been clicked")
-    let tokens = await smartContractInstance.methods.getCurrentPrice().call()
-    console.log(tokens)
+    try {
+        const tokens = decodeInt256(await ethCall(SELECTORS.getCurrentPrice))
+        console.log(tokens.toString())
 
-    const ss2DisplayValue = document.getElementById("ss2-display-value")
-	ss2DisplayValue.innerHTML = tokens/100000000
-
+        const ss2DisplayValue = document.getElementById("ss2-display-value")
+        ss2DisplayValue.innerHTML = Number(tokens) / 100000000
+    } catch (error) {
+        showError("ss2-display-value", error)
+    }
 }
 
-const ss3GetValue = document.getElementById('ss3-get-value')
-
-
+const ss3GetValue = document.getElementById("ss3-get-value")
 ss3GetValue.onclick = async () => {
     console.log("Button has been clicked")
-    let priceGuess = await smartContractInstance.methods.getPriceGuess().call()
-    console.log(priceGuess)
+    try {
+        const priceGuess = decodeInt256(await ethCall(SELECTORS.getPriceGuess))
+        console.log(priceGuess.toString())
 
-    const ss3DisplayValue = document.getElementById("ss3-display-value")
-	ss3DisplayValue.innerHTML = priceGuess/10000000
+        const ss3DisplayValue = document.getElementById("ss3-display-value")
+        ss3DisplayValue.innerHTML = Number(priceGuess) / 10000000
 
-	let BetAmount = await smartContractInstance.methods.getBetAmount().call()
-    console.log(BetAmount)
+        const BetAmount = decodeUint256(await ethCall(SELECTORS.getBetAmount))
+        console.log(BetAmount.toString())
 
-    const ss3_2DisplayValue = document.getElementById("ss3_2-display-value")
-	ss3_2DisplayValue.innerHTML = BetAmount
+        const ss3_2DisplayValue = document.getElementById("ss3_2-display-value")
+        ss3_2DisplayValue.innerHTML = BetAmount.toString()
 
-	let CounterBetAmount = await smartContractInstance.methods.getCounterBetAmount().call()
-    console.log(CounterBetAmount)
+        const CounterBetAmount = decodeUint256(await ethCall(SELECTORS.getCounterBetAmount))
+        console.log(CounterBetAmount.toString())
 
-    const ss3_3DisplayValue = document.getElementById("ss3_3-display-value")
-	ss3_3DisplayValue.innerHTML = CounterBetAmount
-
+        const ss3_3DisplayValue = document.getElementById("ss3_3-display-value")
+        ss3_3DisplayValue.innerHTML = CounterBetAmount.toString()
+    } catch (error) {
+        showError("ss3-display-value", error)
+    }
 }
-const ss4GetValue = document.getElementById('ss4-get-value')
+
+const ss4GetValue = document.getElementById("ss4-get-value")
 ss4GetValue.onclick = async () => {
     console.log("Button has been clicked")
-	//let counterBetAmount = await smartContractInstance.methods.betAmountCounter().call()
-    //console.log(counterBetAmount)
-    let resolveBet = await smartContractInstance.methods.resolveBet().send({from: ethereum.selectedAddress, value: 0})
-    // console.log(takingBet)
+    try {
+        const resolveBet = await ethSend(SELECTORS.resolveBet, 0)
+        console.log(resolveBet)
 
-    const ss4DisplayValue = document.getElementById("ss4-display-value")
-	console.log(resolveBet)
-	// would be nice if address of winner is returned
-	ss4DisplayValue.innerHTML = "Winner received the money"
-
+        const ss4DisplayValue = document.getElementById("ss4-display-value")
+        ss4DisplayValue.innerHTML = "Winner received the money"
+    } catch (error) {
+        showError("ss4-display-value", error)
+    }
 }
